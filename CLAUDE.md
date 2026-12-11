@@ -120,6 +120,34 @@ d'écran — comparer `document.documentElement.scrollWidth` à `clientWidth` po
 ne jamais deviner. Toujours supprimer les fichiers de test temporaires avant de committer
 (jamais de fichier de test dans les commits).
 
+## Supports visuels (affiches, couverture Facebook, etc.)
+
+Les sources (PDF Canva exportés, illustrations de la mascotte) vivent dans le Google Drive de
+Larysa, dossier **« Guides et supports MAVKA »** — toujours partir de là plutôt que d'improviser
+un design à l'œil à partir d'une capture d'écran envoyée dans le chat. Repérer le fichier avec
+`mcp__Google_Drive__search_files` (`'<folder_id>' in ancestors`), le télécharger avec
+`download_file_content`.
+
+Les PDF Canva encodent le texte en police Type3 (bitmap) sans nom de police lisible — `page.get_fonts()`
+renvoie `'n/a'`. Ne pas deviner les couleurs/positions à l'œil : extraire les valeurs exactes avec
+PyMuPDF (`pip install --user pymupdf` si absent) —
+`page.get_text("dict")` donne la position (`bbox`), la taille et la **couleur exacte** (int RGB
+packé) de chaque bloc de texte ; `page.get_drawings()` donne la géométrie et couleur exacte des
+formes vectorielles (bandeaux, cercles, pastilles) ; `page.get_images(full=True)` +
+`get_image_rects()` donne position/taille des illustrations raster (à extraire avec leur
+transparence : combiner l'image et son `smask` via `fitz.Pixmap(doc, xref)` /
+`fitz.Pixmap(pix, mask)`). Reconstruire ensuite en HTML/CSS avec un positionnement absolu en
+reprenant ces valeurs telles quelles (1 point PDF = 1px CSS, capturer via Playwright avec
+`deviceScaleFactor` élevé pour la résolution d'impression) — une reconstruction approximative
+("à l'œil") a déjà été rejetée une fois (couleurs et police visiblement différentes).
+Pour la police elle-même (non détectable par métadonnée), comparer visuellement des candidats
+rendus (Baloo 2, Fredoka, Quicksand...) à un mot zoomé de l'original (ex. la forme du « g » ou du
+« a » minuscule) — l'affiche "ici, vos idées" utilise **Fredoka**.
+
+La mascotte (fillette elfe aux cheveux turquoise, sweat violet) a plusieurs poses déjà
+dessinées dans ce dossier Drive — réutiliser ces illustrations existantes plutôt que d'en
+régénérer de nouvelles.
+
 ## Workflow
 
 - `php -l` sur chaque fichier PHP modifié avant de committer.
