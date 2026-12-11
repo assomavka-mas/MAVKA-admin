@@ -122,11 +122,22 @@ ne jamais deviner. Toujours supprimer les fichiers de test temporaires avant de 
 
 ## Supports visuels (affiches, couverture Facebook, etc.)
 
-Les sources (PDF Canva exportés, illustrations de la mascotte) vivent dans le Google Drive de
-Larysa, dossier **« Guides et supports MAVKA »** — toujours partir de là plutôt que d'improviser
-un design à l'œil à partir d'une capture d'écran envoyée dans le chat. Repérer le fichier avec
-`mcp__Google_Drive__search_files` (`'<folder_id>' in ancestors`), le télécharger avec
+Les sources (PDF Canva exportés, affiches, flyers déjà produits) vivent dans le Google Drive de
+Larysa, dossier **« Guides et supports MAVKA »** — toujours chercher là en premier avant toute
+chose, plutôt que d'improviser un design à l'œil à partir d'une capture d'écran envoyée dans le
+chat, ou de partir chercher dans Canva un design qui n'y existe pas forcément (un visuel peut très
+bien être un travail HTML/Playwright d'une session précédente, jamais mis dans Canva — demander
+à Larysa si on ne trouve pas, plutôt que de multiplier les recherches Canva à l'aveugle).
+Les **sources des illustrations** (poses de la mascotte, logo, variantes sans fond) vivent à part,
+dossier **« Identité visuelle MAVKA »** (sous-dossier `New_Mavka без фону` notamment : PNG
+transparents numérotés) — y chercher la pose qui convient plutôt que d'extraire une image à partir
+d'un PDF existant quand une source propre est disponible. Repérer les fichiers avec
+`mcp__Google_Drive__search_files` (`'<folder_id>' in ancestors`), les télécharger avec
 `download_file_content`.
+
+Dans ce même Drive, d'autres dossiers (statuts, PV, documents officiels de l'association...)
+sont à **consulter en lecture seule pour du contexte** (rédaction d'un article, d'une
+communication) — ce ne sont pas des fichiers à modifier ni des sources de design.
 
 Les PDF Canva encodent le texte en police Type3 (bitmap) sans nom de police lisible — `page.get_fonts()`
 renvoie `'n/a'`. Ne pas deviner les couleurs/positions à l'œil : extraire les valeurs exactes avec
@@ -145,8 +156,8 @@ rendus (Baloo 2, Fredoka, Quicksand...) à un mot zoomé de l'original (ex. la f
 « a » minuscule) — l'affiche "ici, vos idées" utilise **Fredoka**.
 
 La mascotte (fillette elfe aux cheveux turquoise, sweat violet) a plusieurs poses déjà
-dessinées dans ce dossier Drive — réutiliser ces illustrations existantes plutôt que d'en
-régénérer de nouvelles.
+dessinées dans le dossier « Identité visuelle MAVKA » (voir ci-dessus) — réutiliser ces
+illustrations existantes plutôt que d'en régénérer de nouvelles.
 
 ## Workflow
 
